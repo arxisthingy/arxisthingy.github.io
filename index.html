@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dzaka Musyaffa Hidayat</title>
+<meta name="description" content="Portfolio of Dzaka Musyaffa Hidayat, a Computer Science student and game developer in Bandung: RODABAJA, ClashCombo, Crown of Ages and more.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almendra:wght@700&family=Archivo:wdth,wght@75..125,400..800&family=Pixelify+Sans:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <nav aria-label="Projects">
+    <a href="#rodabaja">RODABAJA</a>
+    <a href="#clashcombo">ClashCombo</a>
+    <a href="#crown">Crown of Ages</a>
+    <a href="#more">More</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button type="button" id="toggleClips" aria-pressed="false">Pause clips</button>
+</header>
+
+<main>
+  <section class="opening">
+    <div class="windscreen">
+      <div class="cab">
+        <video id="cabClip" src="video/cab.mp4" poster="video/cab.jpg" muted loop playsinline preload="auto" aria-label="View from the driver's cab of a commuter train at night in RODABAJA"></video>
+        <h1>Dzaka<br>Musyaffa<br>Hidayat</h1>
+        <svg id="speedDisplay" class="display" viewBox="0 0 90 36" aria-hidden="true"></svg>
+        <svg id="speedDial" class="dial" viewBox="-50 -50 100 100" aria-hidden="true"></svg>
+      </div>
+    </div>
+    <div class="desk">
+      <p>I study Computer Science at Universitas Pendidikan Indonesia in Bandung, and I make games. This cab is from RODABAJA, the train simulator I lead. Go ahead, drive it.</p>
+      <div class="throttle">
+        <label for="throttle">Throttle <output id="notch" for="throttle">notch 3</output></label>
+        <input type="range" id="throttle" min="0" max="5" step="1" value="3">
+      </div>
+    </div>
+  </section>
+
+  <section class="rodabaja" id="rodabaja">
+    <div class="wide">
+      <video data-clip src="video/handover.mp4" poster="video/handover.jpg" muted loop playsinline preload="metadata" aria-label="A driver climbs down from a locomotive and greets the relief driver on the platform"></video>
+    </div>
+    <div class="body">
+      <div class="lead">
+        <h2><img src="images/rodabaja-logo.webp" alt="RODABAJA"></h2>
+        <p>An Indonesian railway simulator on Roblox. Players drive trains, change crews at stations and shunt locomotives in the depot, while the rest of the timetable runs around them.</p>
+        <p>I've been lead developer since June 2026, and it was released in December 2026. I test new features, follow up on the bugs players report and check the fixes before each update.</p>
+        <p class="tools">Roblox Studio, Luau, Blender</p>
+        <p><a href="https://www.roblox.com/games/119420901868048/RODABAJA">Play it on Roblox</a></p>
+      </div>
+      <figure class="handset">
+        <video data-clip src="video/phone.mp4" poster="video/phone.jpg" muted loop playsinline preload="metadata" aria-label="RODABAJA running on a phone, inside a green diesel locomotive cab"></video>
+        <figcaption>Recorded on a phone. The game runs on PC and mobile, so I work on performance and usability for both.</figcaption>
+      </figure>
+    </div>
+    <div class="shots">
+      <img src="images/rodabaja-commuter.jpg" alt="Red and silver commuter train">
+      <img src="images/rodabaja-interior.jpg" alt="Commuter train interior with red patterned seats">
+      <img src="images/rodabaja-junction.jpg" alt="Crossing tracks under a road bridge">
+      <img src="images/rodabaja-locomotive.jpg" alt="Cream and dark green diesel locomotive">
+      <img src="images/rodabaja-station.jpg" alt="Diesel locomotive at a station platform">
+      <img class="headmark" src="images/rodabaja-headmark.webp" alt="Round release headmark with a line drawing of the JR205 train">
+    </div>
+  </section>
+
+  <section class="clashcombo" id="clashcombo">
+    <div class="body">
+      <div class="lead">
+        <h2>ClashCombo</h2>
+        <p>A card battler we made for Gamevidia at Arkavidia 2026. You play three cards a turn, and the right order becomes a combo.</p>
+        <p>I worked on mode selection, dialogue, combo information and the layout of the battle cards.</p>
+        <p class="tools">Godot, GDScript. Team project.</p>
+        <p><a href="https://bedils.itch.io/clash-combo">Play it on itch.io</a></p>
+      </div>
+      <div class="table">
+        <div class="heroes" id="heroes" role="group" aria-label="Choose a hero"></div>
+        <div class="slots" id="slots" aria-label="Cards played"></div>
+        <p class="result" id="comboResult" aria-live="polite"></p>
+        <div class="hand" id="hand" role="group" aria-label="Play a card"></div>
+        <p class="found"><span id="comboCount"></span> <button type="button" id="clearCards">Clear cards</button></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="crown" id="crown">
+    <video data-clip src="video/crown.mp4" poster="video/crown.jpg" muted loop playsinline preload="metadata" aria-label="Turn-based battle against bandits beside a campfire"></video>
+    <div class="body">
+      <h2>Crown of Ages</h2>
+      <div>
+        <p>A story game with turn-based battles, made by four of us as our capstone project. I worked on the core and save systems, the 3D environments and the Windows build.</p>
+        <p class="tools">Unity 6, C#, Blender</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="more" id="more">
+    <div class="body spacewars">
+      <video data-clip src="video/spacewars.mp4" poster="video/spacewars.jpg" muted loop playsinline preload="metadata" aria-label="A spaceship dodging asteroids and green aliens"></video>
+      <div>
+        <h2>Spacewars</h2>
+        <p>My solo coursework from third semester. You hold off waves of aliens, push asteroids around and try to stay on the leaderboard.</p>
+        <p class="tools">Java Swing, MySQL. <a href="https://github.com/arxisthingy/spacewars">GitHub</a></p>
+      </div>
+    </div>
+    <ul class="list">
+      <li>
+        <h3>GridMaster: Powering Tomorrow</h3>
+        <p>A 2D game about keeping a power grid balanced between diesel, solar and wind. Made by three of us for GEMASTIK XIX 2026.</p>
+        <p class="tools">Godot</p>
+      </li>
+      <li>
+        <h3>Riff or Die</h3>
+        <p>A rhythm defense game we tested for a software testing course, with unit tests, use case tests and load tests. Team of four.</p>
+        <p class="tools">JUnit, Apache JMeter. <a href="https://github.com/ZharfanFw/riff-or-die">GitHub</a></p>
+      </li>
+      <li>
+        <h3>Fire and Gas Detector</h3>
+        <p>I wrote the ESP32 firmware. It reads the gas sensor, runs the buzzer, servo and relay, and sends camera images and data over MQTT.</p>
+        <p class="tools">ESP32, MQTT, Firebase. <a href="https://github.com/arxisthingy/ESPIOT">Firmware on GitHub</a></p>
+      </li>
+      <li>
+        <h3>StrikeIt</h3>
+        <p>A web app for finding and booking fishing spots. I built the location, booking and community pages, and made them fit on phones. Team of four.</p>
+        <p class="tools">Vue 3, Tailwind CSS. <a href="https://github.com/Xantares-nvrdie/Strike-It-FrontEnd">GitHub</a></p>
+      </li>
+      <li>
+        <h3>Student Grade Prediction</h3>
+        <p>Predicts final grades in three programming courses from quiz, exam and assignment scores.</p>
+        <p class="tools">Python, XGBoost, Streamlit</p>
+      </li>
+      <li>
+        <h3>BEM KEMAKOM website</h3>
+        <p>I looked after the student organization's website as staff of the KOMTEKINFO Division, Technology Bureau, from March 2025 to March 2026.</p>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="body">
+    <div>
+      <h2>Say hello</h2>
+      <p class="address"><a href="mailto:dzokodolog@gmail.com">dzokodolog@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/dzaka-musyaffa-hidayat-413626298/">LinkedIn</a><br>
+      <a href="https://github.com/arxisthingy">GitHub</a></p>
+    </div>
+    <div class="facts">
+      <p><b>I use</b> Unity, Godot, Roblox Studio, Java Swing, Blender, MicroProfiler, JUnit, JMeter, MySQL, Firebase and PlatformIO, plus AI tools for development and debugging.</p>
+      <p><b>I write</b> Java, C#, C++, C, Python, GDScript, Luau, PHP, JavaScript, Vue, HTML and CSS.</p>
+      <p><b>I speak</b> Indonesian (native) and English (intermediate, PTESOL score 583).</p>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
