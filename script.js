@@ -1,4 +1,6 @@
 {
+  // Game select screen for the portfolio. Owns the selected game, the driveable cab,
+  // the ClashCombo table and which clips are playing. Exposes nothing globally.
   const byId = (id) => document.getElementById(id);
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let clipsPaused = reducedMotion;
@@ -13,7 +15,7 @@
   const throttle = byId("throttle");
   const speedDisplay = byId("speedDisplay");
   const speedDial = byId("speedDial");
-  let speedKmh = 0;
+  let speedKmh = NOTCH_SPEEDS_KMH[throttle.value];
   let previousFrameTime = 0;
   let cabFrameRequest = 0;
   let cabVisible = true;
@@ -39,7 +41,7 @@
     });
     speedDial.innerHTML = `
       <circle r="48" fill="#e9e6c4"/><circle r="41" fill="#2b2a6b"/>
-      <g fill="#f3f1dc" font-size="9" font-family="Archivo, Arial" text-anchor="middle">${labels.join("")}</g>
+      <g fill="#f3f1dc" font-size="9" font-family="Barlow, Arial" text-anchor="middle">${labels.join("")}</g>
       <path id="needle" d="M-2 6L0-38 2 6z" fill="#fff"/><circle r="8" fill="#0d0d12"/>`;
   }
 
@@ -113,7 +115,6 @@
     clipsPaused = paused;
     const button = byId("toggleClips");
     button.textContent = paused ? "Play clips" : "Pause clips";
-    button.setAttribute("aria-pressed", String(paused));
     clips.forEach(updateClip);
     if (paused) stopCab();
     else startCab();
@@ -169,7 +170,7 @@
   let playedCards = ["BUF", "DEF", "ATK"];
 
   const cardImage = (image, alt, className = "") =>
-    `<img class="${className}" src="images/clashcombo-${image}.webp" alt="${alt}">`;
+    `<img class="${className}" src="images/clashcombo-${image}.webp" alt="${alt}" width="420" height="590">`;
 
   function describeTurn() {
     const cardsLeft = CARDS_PER_TURN - playedCards.length;
@@ -195,6 +196,7 @@
     });
     byId("slots").innerHTML = cardImage(HEROES[heroName].image, heroName) + slots.join("");
     byId("comboResult").innerHTML = describeTurn();
+    byId("clearCards").disabled = playedCards.length === 0;
     byId("comboCount").textContent = `${foundCombos.size} of ${TOTAL_COMBOS} combos found.`;
     for (const button of byId("heroes").children) {
       button.setAttribute("aria-pressed", String(button.dataset.hero === heroName));
@@ -221,6 +223,60 @@
     playedCards = [];
     showTurn();
   }
+
+  const selectScreen = byId("select");
+  const tabs = [...byId("rail").children];
+  const NEXT_TAB_STEP = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+
+  const panelOf = (tab) => byId(tab.getAttribute("aria-controls"));
+  const tabForHash = () => tabs.find((tab) => `#${panelOf(tab).id}` === location.hash);
+
+  function selectGame(chosenTab) {
+    if (chosenTab.getAttribute("aria-selected") === "true") return;
+    for (const tab of tabs) {
+      const isChosen = tab === chosenTab;
+      tab.setAttribute("aria-selected", String(isChosen));
+      tab.tabIndex = isChosen ? 0 : -1;
+      panelOf(tab).classList.toggle("is-active", isChosen);
+    }
+    selectScreen.dataset.game = panelOf(chosenTab).id;
+    selectScreen.classList.add("is-switching");
+  }
+
+  function chooseGame(tab) {
+    selectGame(tab);
+    history.replaceState(null, "", `#${panelOf(tab).id}`);
+    // On a phone the rail stays on screen while the new game's picture may be above it.
+    if (byId("games").getBoundingClientRect().top < 0) selectScreen.scrollIntoView();
+  }
+
+  function handleRailClick(event) {
+    const tab = event.target.closest("[role=tab]");
+    if (tab) chooseGame(tab);
+  }
+
+  function handleRailKey(event) {
+    const currentIndex = tabs.indexOf(event.target.closest("[role=tab]"));
+    let nextIndex;
+    if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = tabs.length - 1;
+    else if (event.key in NEXT_TAB_STEP) nextIndex = (currentIndex + NEXT_TAB_STEP[event.key] + tabs.length) % tabs.length;
+    else return;
+    event.preventDefault();
+    tabs[nextIndex].focus({ preventScroll: true });
+    chooseGame(tabs[nextIndex]);
+  }
+
+  function selectGameFromHash() {
+    const tab = tabForHash();
+    if (tab) selectGame(tab);
+  }
+
+  tabs.forEach((tab) => panelOf(tab).setAttribute("role", "tabpanel"));
+  byId("rail").addEventListener("click", handleRailClick);
+  byId("rail").addEventListener("keydown", handleRailKey);
+  addEventListener("hashchange", selectGameFromHash);
+  selectGameFromHash();
 
   byId("heroes").innerHTML = Object.keys(HEROES)
     .map((name) => `<button type="button" data-hero="${name}">${name}</button>`).join("");
